@@ -16,27 +16,28 @@
         <form action="">
           <div class="author">
             <label for="author">Author:</label>
-            <input type="text" id="author" />
+            <input type="text" id="author" required placeholder="Karel Čapek" />
           </div>
           <div class="title">
             <label for="title">Title:</label>
-            <input type="text" id="title" />
+            <input
+              type="text"
+              id="title"
+              required
+              placeholder="The Salamander War"
+            />
           </div>
           <div class="page-number">
             <label for="page-number">Number of pages:</label>
-            <input type="number" id="page-number" />
+            <input type="number" id="page-number" min="1" value="1" />
           </div>
-          <div class="submit-button">
-            <button type="submit">ADD BOOK</button>
+          <div>
+            <button type="submit" class="submit-button">ADD BOOK</button>
           </div>
         </form>
       </section>
       <section class="user-library">
-        <div class="book-container">
-          <div class="book-item"></div>
-          <div class="book-item"></div>
-          <div class="book-item"></div>
-        </div>
+        <div class="book-container"></div>
       </section>
     </main>
     <footer>

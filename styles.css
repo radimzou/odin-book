@@ -2,10 +2,16 @@
   box-sizing: border-box;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   --font-size-800: 40px;
-  --color-basic-purple: #b970d6;
+  --color-basic-purple: #cd7ded;
   --color-hover-purple: #a966c3;
   --color-active-purple: #8b55a1;
+  --color-dark-purple: #4e3c5b;
   --color-basic-white: #ffffff;
+  --color-basic-gray: #bababa;
+  --color-light-gray: #efefef;
+  --color-invalid-red: #ca4848;
+  --color-basic-violin: #8258c0;
+  --color-basic-green: #5da13d;
 }
 
 *,
@@ -31,13 +37,16 @@ header {
 
 main {
   flex-grow: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .add-book {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #ffffff;
+  background-color: var(--color-basic-white);
+  min-height: 20vh;
 }
 
 form {
@@ -59,14 +68,21 @@ form button {
 }
 
 form input {
-  border: 1px solid #bababa;
+  border: 1px solid var(--color-basic-gray);
   padding: 2px 8px;
   margin-top: 4px;
-  background-color: #dddddd;
+  background-color: var(--color-light-gray);
 }
 
-form input:active {
-  border: 1px solid var(--color-hover-purple);
+form input:focus {
+  border: 2px solid var(--color-basic-purple);
+  box-shadow: 0 4px 12px var(--color-basic-gray);
+  outline: none;
+}
+
+form input:invalid {
+  border: 2px solid var(--color-invalid-red);
+  outline: none;
 }
 
 form button {
@@ -88,12 +104,58 @@ form > * {
   padding: 8px;
 }
 
+.user-library {
+  background-color: var(--color-light-gray);
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.book-container {
+  max-width: 672px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  padding: 8px;
+}
+
+.book-item {
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  max-width: 240px;
+  align-items: center;
+  border-radius: 16px;
+  background-color: var(--color-basic-violin);
+  color: var(--color-basic-white);
+  padding: 8px;
+}
+
+.book-item button {
+  min-width: 96px;
+  margin: 2px;
+  background-color: var(--color-light-gray);
+  border-radius: 8px;
+  border: none;
+}
+
+.item-pages {
+  margin-bottom: 16px;
+}
+
+.read-btn.read {
+  background-color: var(--color-basic-green);
+}
+
 footer {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #4e3c5b;
-  color: #ffffff;
+  background-color: var(--color-dark-purple);
+  color: var(--color-basic-white);
   height: 48px;
 }
