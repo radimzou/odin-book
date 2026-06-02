@@ -3,6 +3,9 @@
 let myLibrary = [];
 
 function Book(autor, title, pageNumber) {
+  if (!new.target) {
+    throw Error("You must use 'new' to create new instance of Book");
+  }
   this.author = autor;
   this.title = title;
   this.pageNumber = pageNumber;
