@@ -2,23 +2,22 @@
 
 let myLibrary = [];
 
-function Book(autor, title, pageNumber) {
-  if (!new.target) {
-    throw Error("You must use 'new' to create new instance of Book");
+class Book {
+  #id;
+  constructor(autor, title, pageNumber) {
+    this.author = autor;
+    this.title = title;
+    this.pageNumber = pageNumber;
+    this.#id = crypto.randomUUID();
   }
-  this.author = autor;
-  this.title = title;
-  this.pageNumber = pageNumber;
-  this._id = this.setBookId();
+  get id() {
+    return this.#id;
+  }
+
+  addBookToLibrary() {
+    myLibrary.push(this);
+  }
 }
-
-Book.prototype.setBookId = function () {
-  return crypto.randomUUID();
-};
-
-Book.prototype.addBookToLibrary = function () {
-  myLibrary.push(this);
-};
 
 const inputAuthorEl = document.getElementById("author");
 const inputTitleEl = document.getElementById("title");
@@ -42,7 +41,7 @@ bookContainerEl.innerHTML = "";
 
 const createBookCard = (bookItem) => {
   return `
-        <div class="book-item" data-id="${bookItem._id}">
+        <div class="book-item" data-id="${bookItem.id}">
             <div class="item-title">${bookItem.title}</div>
             <div class="item-author">${bookItem.author}</div>
             <div class="item-pages">${bookItem.pageNumber}</div>
@@ -57,7 +56,7 @@ const showBook = () => {
 };
 
 const filterBook = (filteredId) => {
-  myLibrary = myLibrary.filter((book) => book._id !== filteredId);
+  myLibrary = myLibrary.filter((book) => book.id !== filteredId);
   bookContainerEl.innerHTML = "";
   myLibrary.forEach((book) => {
     bookContainerEl.insertAdjacentHTML("beforeend", createBookCard(book));
